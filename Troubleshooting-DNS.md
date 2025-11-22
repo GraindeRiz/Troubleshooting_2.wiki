@@ -1,8 +1,8 @@
+# Troubleshooting DNS
 Auteur(s) : Grégory LY
-Date : 22 novembre 2025
-Usage des IAGs : Aucun.
-Usage de template : [text](https://github.com/EphecLLN/template-rapport-troubleshooting/wiki/Troubleshooting-DHCP)
-Note : Si vous utilisez une IAG pour autre chose que la correction orthographique ou la formulation (ex : rédaction, aide à la résolution de problème, ...), vous devez insérer à la fin de votre rapport un compte-rendu de cet usage (ex : prompts + réponses).
+* Date : 22 novembre 2025
+* Usage des IAGs : Aucun.
+* Usage de template : [Template DHCP](https://github.com/EphecLLN/template-rapport-troubleshooting/wiki/Troubleshooting-DHCP)
 
 1. Bug Report
 Un bug report permet à l'utilisateur de documenter un problème afin que ceux qui s'occuperont de le résoudre disposent de suffisamment d'informations pour pouvoir reproduire le bug dans leur propre environnement de test.
