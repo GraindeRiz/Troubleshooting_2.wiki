@@ -4,14 +4,26 @@ Auteur(s) : Grégory LY
 * Usage des IAGs : Aucun.
 * Usage de template : [Template DHCP](https://github.com/EphecLLN/template-rapport-troubleshooting/wiki/Troubleshooting-DHCP)
 
-1. Bug Report
-Un bug report permet à l'utilisateur de documenter un problème afin que ceux qui s'occuperont de le résoudre disposent de suffisamment d'informations pour pouvoir reproduire le bug dans leur propre environnement de test.
+## 1. Bug Report
 
-Il doit donc contenir les informations suivantes :
+* Retour utilisateurs : Impossibilité de se connecter aux services internes de l'entreprise(Intranet et mail). Impossible de contacter les serveurs internes 
 
-Description du système sur lequel le bug s'est produit (quel OS dans quelle version, quel logiciel dans quelle version, etc.).
-Les circonstances dans lesquelles le bug s'est produit (quelles étapes pour arriver au bug? Quels inputs?)
-Le bug observé : description du résultat obtenu par rapport au résultat normalement attendu.
+
+* Le bug est reproductible en utilisant la simulation GNS3 fournie. Pour cela :
+
+  * Démarrer le logiciel GNS3 la VM fournie, en s'assurant que cette dernière dispose d'une connectivité Internet.
+  * Démarrer les deux postes clients et les trois serveurs.
+  * Sur le serveur DHCP : lancer la commande "dhcpd -d" dans le répertoire /etc/dhcp/.
+  * Sur le résolveur DNS : lancer la commande "named -g" dans le répertoire /etc/bind/.
+  * Sur le SOA : lancer la commande "named -g" dans le répertoire /etc/bind/.
+
+* Schéma représentant l'infrastructure du réseau avec son addresse IP : 
+<img width="1915" height="1571" alt="image" src="https://github.com/user-attachments/assets/8aeb672b-1a69-4c52-aa7d-3d289e0c2e1e" />
+
+* Pour mettre en évidence le bug,ouvrir le poste "direction" ou "atelier" et essayer de contacter une des machines/serveurs interne.
+<img width="1570" height="470" alt="image" src="https://github.com/user-attachments/assets/f0b4f48e-d5cf-4e07-a53b-a1ec21bde49d" />
+
+
 2. Collecte des symptômes
 Après la description du bug vient la phase d'enquête. Vous devez récolter un maximum d'indices pour faire la lumière sur le problème rencontré. Pour cela, à vous d'utiliser les bons outils !
 
