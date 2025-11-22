@@ -41,7 +41,8 @@ Pour vérifier la connectivité interne on effectue des pings vers des hôtes in
 Comme nous la connectivité interne fonctionne, on suppose que le problème vient de la résolution de noms gérée par le SOA.
 * On va vérifier que le service **named** écoute bien sur les bons ports avec la commande `netstat`.
   * On peut voir que le service**named** écoute les port TCP 53 et TCP 953. 
-  <img width="2673" height="742" alt="image" src="https://github.com/user-attachments/assets/52a8d731-9871-408d-b663-6a3aa22dc1c1" /
+
+<img width="2673" height="742" alt="image" src="https://github.com/user-attachments/assets/52a8d731-9871-408d-b663-6a3aa22dc1c1" /
 
 **Conclusion : la couche transport semble bien fonctionner**
 
