@@ -69,9 +69,10 @@ En consultant le fichier de configuration named.conf, on peut voir que le SOA n'
 
 
 4. Proposition de solution
-Une fois le problème identifié, il faut le corriger.
+Pour résoudre le problème, il suffit d'entrer l'adresse du réseau privé dans la ligne de configuration listen-on (dans le fichier /etc/bind/named.conf du SOA) pour que le SOA puisse écouter sur cette adresse.
 
-Expliquez les changements effectués pour rétablir l'état attendu du système.
-Validez votre résolution :
-donnez les commandes à utiliser pour prouver que le bug est résolu.
-montrer une preuve (screenshot) que c'est bien le cas
+Pour vérifier que le bug est bien corrigé, il suffit de reproduire le ping qui mettait le problème en évidence :
+<img width="2062" height="1483" alt="image" src="https://github.com/user-attachments/assets/83d42c8b-803e-4d99-8ac4-75ea71ae4aac" />
+
+On peut cette fois constater que l'on arrive a ping les services internes de l'entreprise.
+
