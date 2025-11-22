@@ -68,7 +68,7 @@ En consultant le fichier de configuration named.conf, on peut voir que le SOA n'
 
 
 
-4. Proposition de solution
+## 4. Proposition de solution
 Pour résoudre le problème, il suffit d'entrer l'adresse du réseau privé dans la ligne de configuration listen-on (dans le fichier /etc/bind/named.conf du SOA) pour que le SOA puisse écouter sur cette adresse.
 
 Pour vérifier que le bug est bien corrigé, il suffit de reproduire le ping qui mettait le problème en évidence :
