@@ -74,5 +74,5 @@ Pour résoudre le problème, il suffit d'entrer l'adresse du réseau privé dans
 Pour vérifier que le bug est bien corrigé, il suffit de reproduire le ping qui mettait le problème en évidence :
 <img width="2062" height="1483" alt="image" src="https://github.com/user-attachments/assets/83d42c8b-803e-4d99-8ac4-75ea71ae4aac" />
 
-On peut cette fois constater que l'on arrive a ping les services internes de l'entreprise.
+**On peut cette fois constater que l'on arrive a ping les services internes de l'entreprise.**
 
