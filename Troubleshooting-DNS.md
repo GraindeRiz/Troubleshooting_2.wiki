@@ -6,7 +6,7 @@ Auteur(s) : Grégory LY
 
 ## 1. Bug Report
 
-* Retour utilisateurs : Impossibilité de se connecter aux services internes de l'entreprise(Intranet et mail). Impossible de contacter les serveurs internes 
+* Retour utilisateurs : Le directeur signale des problèmes de connexion Internet et d’accès aux services de l’entreprise.(Intranet et mail). Impossible de contacter les serveurs internes 
 
 
 * Le bug est reproductible en utilisant la simulation GNS3 fournie. Pour cela :
@@ -24,43 +24,50 @@ Auteur(s) : Grégory LY
 <img width="1570" height="470" alt="image" src="https://github.com/user-attachments/assets/f0b4f48e-d5cf-4e07-a53b-a1ec21bde49d" />
 
 
-2. Collecte des symptômes
-Après la description du bug vient la phase d'enquête. Vous devez récolter un maximum d'indices pour faire la lumière sur le problème rencontré. Pour cela, à vous d'utiliser les bons outils !
+## 2. Collecte des symptômes
+Pour les symptômes, nous allons procéder couche par couche : Couche réseau, couche transport puis couche applicative.
 
-Dans ce rapport, pour chaque outil utilisé :
+### Connectivité réseau:
+Pour vérifier la connectivité interne on effectue des pings vers des hôtes internes.
 
-Nommez-le
-Indiquez sur quelle machine (ou lien) vous l'utilisez, et avec quels paramètres
-Indiquez quel serait le résultat que vous obtiendriez en situation normale (= output attendu)
-Donnez l'output obtenu (screenshot ou output textuel selon les circonstances)
-Indiquez ce que vous déduisez de cet output (comparaison output attendu/output obtenu + analyse)
-Liste des outils :
-Dans le cadre de ce cours, vous devez autant que possible utiliser systématiquement :
+> Résultat attendu : Ping de réponse
 
-Wireshark,
-netstat,
-les logs du/des services concernés
-Selon les cas, vous pourriez aussi utiliser :
+> Résultat obtenu : Les machines Resolveur et SOA ont bien répondus aux pings.
 
-ping,
-traceroute,
-ip a,
-dig/nslookup,
-affichage de fichiers systèmes,
-nmap, ...
-Note : Au stade actuel, vous ne devez toujours pas aller examiner les fichiers de configuration. Ce sont vos déductions qui vous indiqueront où regarder dans les configs.
+<img width="1817" height="902" alt="image" src="https://github.com/user-attachments/assets/1be0a377-1c62-4c73-87d4-cbf6cfe73155" />
 
-3. Identification et description du problème
-Sur base de vos indices, vous devriez à présent arriver à comprendre le problème.
 
-Décrivez et expliquez, sur base d'une synthèse des indices récoltés et des conclusions que vous en avez tiré, une hypothèse expliquant le bug observé. Il doit y avoir un lien clair entre les indices et l'hypothèse.
-Exemple fictif et non technique :
+### Couche transport:
+Comme nous la connectivité interne fonctionne, on suppose que le problème vient de la résolution de noms gérée par le SOA.
+* On va vérifier que le service **named** écoute bien sur les bons ports avec la commande `netstat`.
+  * On peut voir que le service**named** écoute les port TCP 53 et TCP 953. 
+  <img width="2673" height="742" alt="image" src="https://github.com/user-attachments/assets/52a8d731-9871-408d-b663-6a3aa22dc1c1" /
 
-Mon "bug" est la disparition du chocolat de l'armoire à friandise alors qu'il y avait une tablette complète une heure plus tôt.
-J'investigue et récolte un indice : mon fils a du chocolat sur le visage
-Hypothèse : mon fils a mangé le chocolat.
-Ici, le lien entre l'indice observé et l'hypothèse est assez évident.
-Votre hypothèse devrait vous indiquer une erreur probable dans les configurations. Allez à présent vérifier dans les fichiers de configuration si elle est correcte.
+**Conclusion : la couche transport semble bien fonctionner**
+
+### Couche applicative
+Puisque les couches 3 et 4 semblent fonctionnelles, le problème est probablement au niveau applicatif. Puisque la connectivité IP fonctionne, l'échec des pings vers les machines internes doit venir d'une autre cause.
+
+La panne semble venir de la résolution de nom. Dans ce labo, la résolution de noms interne se fait par le SOA. 
+
+* On utilise la commande `dig` pour vérifier si le programme `named` sur le SOA fonctionne depuis un des clients.
+<img width="2175" height="624" alt="image" src="https://github.com/user-attachments/assets/4df1ec2a-8fac-4c4e-942f-400a541cd1c9" />
+
+On peut voir que la connexion lui est refusée sur le port 53.
+
+**Conclusion : Le résolveur répond bien mais refuse l'accès par le port 53.**
+
+## 3. Identification et description du problème
+* On sait que la connectivité fonctionne, les pings internes fonctionnent.
+* Le service `named` est bien en état de fonctionnement. 
+* Mais que l'accès est refusé sur le port 53.
+
+Une piste pourrait être que l'écoute du SOA n'est pas bonne.
+
+En consultant le fichier de configuration named.conf, on peut voir que le SOA n'écoute qu'en Loopback.
+
+
+
 4. Proposition de solution
 Une fois le problème identifié, il faut le corriger.
 
