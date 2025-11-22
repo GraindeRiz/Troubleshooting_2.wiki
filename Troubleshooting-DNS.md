@@ -3,6 +3,7 @@ Auteur(s) : Grégory LY
 * Date : 22 novembre 2025
 * Usage des IAGs : Aucun.
 * Usage de template : [Template DHCP](https://github.com/EphecLLN/template-rapport-troubleshooting/wiki/Troubleshooting-DHCP)
+* Situation 2
 
 ## 1. Bug Report
 
