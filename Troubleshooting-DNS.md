@@ -40,7 +40,7 @@ Pour vérifier la connectivité interne on effectue des pings vers des hôtes in
 
 
 ### Couche transport:
-Comme nous la connectivité interne fonctionne, on suppose que le problème vient de la résolution de noms gérée par le SOA.
+Comme nous pouvons voir la connectivité interne fonctionne, on suppose que le problème vient de la résolution de noms gérée par le SOA.
 * On va vérifier que le service **named** écoute bien sur les bons ports avec la commande `netstat`.
   * On peut voir que le service**named** écoute les port TCP 53 et TCP 953. 
 
