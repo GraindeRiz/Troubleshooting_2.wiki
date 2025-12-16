@@ -4,6 +4,7 @@ Auteur(s) : Grégory LY
 * Usage des IAGs : Aucun.
 * Usage de template : [Template DHCP](https://github.com/EphecLLN/template-rapport-troubleshooting/wiki/Troubleshooting-DHCP)
 * Situation 2
+* [Première soumission](https://github.com/GraindeRiz/Troubleshooting_2/wiki/Troubleshooting-DNS/87128629a55c57490879a37918f505f4e348c084)
 
 ## 1. Bug Report
 
