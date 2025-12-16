@@ -16,6 +16,11 @@
 Voici le schéma représentant l'infrastructure IT de l'entreprise Woodytoys : 
 <img width="1031" height="873" alt="image" src="https://github.com/user-attachments/assets/44f48702-936c-42ae-b3a8-00369c368ed9" />
 
+* Pour mettre en évidence le bug, on ouvre une console et on lance le programme mutt et on regarde ce que l'on obtient : 
+Nous obtenons effectivement une erreur 
+
+<img width="1748" height="1214" alt="image" src="https://github.com/user-attachments/assets/5a36564a-8738-4b43-9b5a-f5a93bc9c95a" />
+
 ## 2. Collecte des symptômes
 
 
