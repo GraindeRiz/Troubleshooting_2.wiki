@@ -27,6 +27,8 @@ Pour les symptômes, nous allons procéder couche par couche : Couche réseau, c
 ### Connectivité réseau:
 On va commencer par vérifier la connectivité entre le serveur mail et les hôtes.
 On effectue un ping ip depuis atelier et direction ==> mail.
+
+
 <img width="688" height="256" alt="image" src="https://github.com/user-attachments/assets/3f2ca479-650f-4ffc-afc7-e8e674dcbdd8" />
 <img width="682" height="323" alt="image" src="https://github.com/user-attachments/assets/df9877f7-11d9-49f9-897d-f4a27141480d" />
 
